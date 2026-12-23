@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Mixed Cauchy powers and Steutel's theorem applied to Chammam's Hermite positivity question},pdfauthor={Haobo Ma, Wenlin Zhang},pdfsubject={Hermite positivity; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Mixed Cauchy powers and Steutel's theorem applied to Chammam's Hermite positivity question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore and ChronoAI Pte Ltd, Singapore}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Steutel's Corollaries 2.12.1 and 2.12.2 (1970) and moment determinacy answer Chammam's Question 7.2 (arXiv:2611.33244v1, p.~9) by giving the exact Hermite positivity interval $[0,2]$ and strict range $(0,2]$. We give a second proof by constructing a signed measure for the product of a Hermite Cauchy power and a normalized Cauchy exponential. At power zero the measure includes the atom $e^{-b}\delta_0$ for exponential parameter $b$. We determine the full positivity region for nonnegative parameters. The largest admissible $b$ is $\sqrt{2\pi e}$ at power zero, as also follows from Hansen's Theorem 4.1 (1986), and $4/\pi$ at power two. We also evaluate the normalization constants for all integer powers from three onwards.
+\end{abstract}
+
+\section{The question and the mixed family}
+Chammam \cite[Question 7.2, p.~9]{c} asks
+\begin{quote}
+``What is the exact value of $\operatorname{Ind}_p(\mathcal H)$? Is $I_p(\mathcal H)$ an interval, and is $\mathcal H^\lambda$ positive-definite for all $\lambda\in(0,2]$?''
+\end{quote}
+The index is $2$ and both answers are yes. At this endpoint one may still multiply the Cauchy square by a normalized Hermite exponential of strength up to $4/\pi$. We compute a signed measure that explains both cutoffs.
+
+For a real linear functional $u$ on $\mathbb R[X]$ write $G_u(z)=\sum_{n\ge0}u(X^n)z^n$. For the Cauchy operations of Marcell\'an and Sfaxi \cite{ms,s,sm}, Chammam \cite[Lemmas 2.1 and 2.3]{c} gives
+\[
+ G_{uv}=G_uG_v,\qquad G_{\exp u}=\exp G_u,\qquad
+ G_{u^a}=\exp(a\log G_u)\quad(u(1)=1,\ a\in\mathbb R).
+\]
+These series are formal. Positivity means $u(p^2)\ge0$ for every real polynomial. Positive-definiteness means strict inequality for every nonzero polynomial. For normalized $u$, $I_p(u)$ consists of the nonnegative exponents giving positivity, and $\operatorname{Ind}_p(u)=\sup I_p(u)$.
+
+Let $g(x)=e^{-x^2}/\sqrt\pi$, $\mathcal H(p)=\int_{\mathbb R}p(x)g(x)\,dx$ and $v=\exp(\mathcal H-\delta_0)$, where $\delta_0$ evaluates at zero. Chammam \cite[Theorem 7.1]{c} gives $2\le\operatorname{Ind}_p(\mathcal H)\le5$, correcting the infinite value in \cite{sm}. The determinants reported just after that theorem stay positive through order $25$ even at exponent $5/2$. The sign of the density detects the obstruction for every exponent above two. Its behaviour at zero also determines all the integration constants in Chammam's normalized weights \cite[Theorem 5.1]{c}.
+
+\begin{theorem}\label{main}
+For $a,b\ge0$, let $u_{a,b}$ have ordinary moment series
+$G_{\mathcal H}^a\exp(b(G_{\mathcal H}-1))$, where $\mathcal H$ has density $e^{-x^2}/\sqrt\pi$ on $\mathbb R$. For $x>0$ define
+\[
+ A=2e^{-x^2}\int_0^x e^{t^2}\,dt,\quad B=\sqrt\pi e^{-x^2},\quad
+ \theta=\arctan(B/A),\quad \Phi=a\theta+bxB.
+\]
+Then $u_{a,b}$ is nonnegative on squares exactly when $\sup_{x>0}\Phi(x)\le\pi$. In that region it is positive on every nonzero square except at $(a,b)=(0,0)$.
+
+If $\pi b\le2a$, the supremum is $a\pi/2$. Otherwise it is attained at the unique $x\in(0,1/\sqrt2]$ satisfying
+\begin{equation}\label{station}
+ b(1-2x^2)(A^2+B^2)=2a .
+\end{equation}
+In particular $u_{2,b}$ is positive exactly for $0\le b\le4/\pi$.
+\end{theorem}
+
+\section{The signed measure}
+For $\operatorname{Im}z>0$ write $C(z)=\int_{\mathbb R}g(x)/(z-x)\,dx$ and $D(z)=zC(z)$. Inserting $1/(z-x)=-i\int_0^\infty e^{i(z-x)t}\,dt$ and taking the Gaussian Fourier transform gives
+\[
+ C(z)=-i\int_0^\infty e^{izt}h(t)\,dt,\qquad h(t)=e^{-t^2/4}.
+\]
+The interchange is absolutely integrable. This formula extends continuously to real $z$. Integration by parts gives $C'=2-2zC$ and $C(0)=-i\sqrt\pi$, hence $C(x)=A-iB$ for $x>0$. Also $D-1=\int_0^\infty e^{izt}h'(t)\,dt$. Another integration by parts, using $h'(0)=0$ and $h''\in L^1$, gives $D=1+O(1/|z|)$ uniformly at infinity in the closed upper half-plane.
+
+By symmetry $D(z)=\int_{\mathbb R}z^2/(z^2-t^2)\,g(t)\,dt$. Off the imaginary axis its imaginary part has sign opposite to $\operatorname{Im}(z^2)$, and on that axis $D$ is positive. Thus we may take the principal logarithm in
+\[
+ F(z)=z^{-1}D(z)^a\exp(b(D(z)-1)).
+\]
+Set $m=e^{-b}$ if $a=0$ and $m=0$ otherwise. The function $W=F-m/z$ is $O(1/|z|)$ at infinity. Near zero it is bounded for $a=0$ and $O(|z|^{a-1})$ for $a>0$.
+
+For $x>0$ the upper boundary value of $D$ has argument $-\theta$. Thus $-\operatorname{Im}F(x)/\pi$ extends evenly off zero by $F(-x)=-\overline{F(x)}$, and equals
+\begin{equation}\label{density}
+ \rho(x)=\frac{(x\sqrt{A^2+B^2})^a}{\pi x}
+          \exp(b(xA-1))\sin\Phi(x)\qquad(x>0).
+\end{equation}
+The bounds on $W$ give local integrability. At infinity $xA\to1$, so $\theta=O(xB)$ and $\rho(x)=O(e^{-x^2})$.
+
+Reflect $W$ below the axis by conjugation. Apply Cauchy's formula above and the zero contour integral below to $W(\zeta)/(\zeta-z)$ for fixed $\operatorname{Im}z>0$, indenting both semicircles at zero. The outer arcs tend to zero, and the inner arcs are $O(\varepsilon^a)$ for $a>0$ and $O(\varepsilon)$ otherwise. The jump is $-2\pi i\rho$, giving
+\[
+ F(z)=m/z+\int_{\mathbb R}\frac{\rho(x)}{z-x}\,dx .
+\]
+On $z=iY$, $Y\to\infty$, the expansion of $(z-x)^{-1}$ through $x^N/z^{N+1}$ has error bounded by $|x|^{N+1}/Y^{N+2}$. Hence $D$ has expansion $G_{\mathcal H}(1/z)$ to every finite order. Expansion of $zF$ at $D=1$ now shows that $\mu=m\delta_0+\rho(x)\,dx$ represents $u_{a,b}$.
+
+If $u_{a,b}$ is positive, the Hamburger moment theorem supplies a positive representing measure $\nu$. For every $c>0$, integrating the Taylor sums of $\cosh(cx)$ against $\nu$ bounds their integrals by $\int\cosh(cx)\,d|\mu|<\infty$. Monotone convergence gives exponential integrability. The Fourier transforms of $\mu$ and $\nu$ now coincide by termwise integration, so $\nu=\mu$. A negative interval of the density therefore excludes positivity.
+
+\section{The boundary}
+Since $\Phi$ is continuous, nonnegative and tends to zero at infinity, it exceeds $\pi$ somewhere exactly when $\sin\Phi$ is negative on some interval. Indeed, any excursion above $\pi$ passes through $(\pi,2\pi)$ on the way back to zero. Formula~\eqref{density} proves the positivity test. Except at $(0,0)$, $\Phi$ is strictly between $0$ and $\pi$ on a tail, giving strict positivity on every nonzero square in the admissible region.
+
+Put $R=A^2+B^2$. From $A'=2-2xA$ and $B'=-2xB$ we obtain
+\[
+ R'=4A-4xR,\qquad \theta'=-2B/R,\qquad
+ \Phi'=\frac{B}{R}\bigl(b(1-2x^2)R-2a\bigr).
+\]
+The function $K=(1-2x^2)R$ decreases strictly from $\pi$ to $0$ on $[0,1/\sqrt2]$. In fact $A\le2x$ and $R\ge B^2\ge\pi/e>1$ there, whence for $0<x<1/\sqrt2$,
+\[
+ K'=4(1-2x^2)A-8x(1-x^2)R
+ \le 8x\bigl((1-2x^2)-(1-x^2)R\bigr)<0 .
+\]
+Beyond this interval $K<0$. The derivative test and $\Phi(0+)=a\pi/2$ prove both alternatives in Theorem~\ref{main}. At $a=2$ any initial increase violates the test, giving precisely $b\le4/\pi$.
+
+Chammam also asks ``Is $e^{\mathcal H}$ positive-definite?'' \cite[Question 7.3, p.~9]{c}. Since $e^{\mathcal H}=ev$, the second interval below gives an affirmative answer and sharpens the bound $6$ of \cite[\S4.4]{c}. Hansen's criterion \cite[Theorem 4.1, pp.~12--13]{h} gives the same exponential endpoint by a different argument in Section~\ref{earlier}.
+
+\begin{corollary}\label{axes}
+For the Hermite functional $\mathcal H$ of density $e^{-x^2}/\sqrt\pi$ and $v=\exp(\mathcal H-\delta_0)$, where $\delta_0$ evaluates at zero, the real Cauchy powers are positive exactly on $[0,2]$ and $[0,\sqrt{2\pi e}]$, respectively. Positive-definiteness holds exactly on the same intervals with zero deleted.
+\end{corollary}
+\begin{proof}
+For $b=0$ the supremum is $a\pi/2$. For $a=0$ it is $b\sqrt{\pi/(2e)}$. Each negative exponent $s$ gives second moment $s/2<0$, and both zeroth powers are $\delta_0$.
+\end{proof}
+
+\begin{corollary}
+Let $\mathcal H$ be the Gaussian functional of density $e^{-x^2}/\sqrt\pi$. For each $s>0$, the continuous density off zero in the signed representation \eqref{density} of the Cauchy power $\mathcal H^s$ has $\lceil s/2\rceil-1$ sign changes on $(0,\infty)$. For each integer $n\ge3$, the normalization constant $c_n$ multiplying $|x|^{n-1}e^{-nx^2}$ in Chammam's weight for $\mathcal H^n$ \cite[Theorem 5.1]{c} is
+\begin{equation}\label{cn}
+ c_n=\pi^{n/2-1}\sin(n\pi/2).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The angle $s\theta$ decreases strictly from $s\pi/2$ to zero. Its interior multiples of $\pi$ are simple crossings.
+
+Write $\rho_n$ for \eqref{density} at $(n,0)$. The normalized weights $U_n^*$ of \cite[Theorem 5.1, p.~6]{c} have Gaussian tails. Fourier uniqueness as in Section~2 and continuity off zero give $U_n^*=\rho_n$ there. For $x>0$ and $n\ge3$, Chammam's formula reads
+\[
+ \frac{e^{nx^2}U_n^*(x)}{x^{n-1}}
+ =2n\int_0^x e^{nt^2}t^{2-n}U_{n-1}^*(t)\,dt+c_n .
+\]
+By \eqref{density}, $U_{n-1}^*(t)=O(t^{n-2})$ near zero, so the integral tends to zero. On the left, \eqref{density} gives the limit $\pi^{n/2-1}\sin(n\pi/2)$ since $R(0)=\pi$ and $\theta(0+)=\pi/2$.
+\end{proof}
+
+In particular $c_3=-\sqrt\pi$ and $U_3^*(x)\sim-\sqrt\pi\,x^2$ at zero. The unnormalized particular solution of \cite[\S4.5]{c} differs from $U_3^*$ by $\sqrt\pi\,x^2e^{-3x^2}$. Its mass is therefore $1+\pi/(6\sqrt3)$, confirming the numerical value in \cite[\S5.1]{c}.
+
+\section{Earlier criteria and the Hermite interval}\label{earlier}
+Here is an independent deduction from Steutel \cite[p.~50, Corollaries 2.12.1 and 2.12.2]{st}. A normalized Stieltjes transform is $T(t)=\mathbb E(1+tY)^{-1}$ for $Y\ge0$ and $t>0$. Steutel uses the rate $1/Y$, allowing infinity. Steutel's first corollary preserves this class under powers in $(0,1)$. Steutel's second corollary, at $n=2$, places $(\mathbb E(1+tY)^{-1/2})^2$ in the class.
+
+Let $S$ have density $x^{-1/2}e^{-x}/\sqrt\pi$ on $(0,\infty)$ and let $E$ be an independent unit exponential. Conditioning in two ways gives
+\[
+ L(t)=\mathbb E e^{-tSE}=\mathbb E(1+tS)^{-1}=\mathbb E(1+tE)^{-1/2}.
+\]
+Thus $L^2$ is a normalized Stieltjes transform, as is $L^s=(L^2)^{s/2}$ for $0<s\le2$. For any such transform
+\[
+ (-1)^n T^{(n)}(t)/n!=\mathbb E[Y^n/(1+tY)^{n+1}].
+\]
+Differentiation is dominated locally for $t>0$, and monotone convergence recovers the moments at $0+$. Since $S$ has the law of the square under $\mathcal H$, the derivatives of $L$ at zero give the even Hermite moments with alternating signs after division by $n!$. The chain rule gives the corresponding moments of $\mathcal H^s$ for $L^s$. Giving the square root of the resulting variable an independent fair sign represents $\mathcal H^s$. Its support is infinite, since finite support would give a convergent moment series whose local $1/s$ power would have coefficients $(2n)!/(4^n n!)$ in degree $2n$, impossible by the ratio test.
+
+Conversely, positivity at $s>2$ would give a variable $Y$ representing the even moments by squaring a Hamburger variable. Steutel's first corollary applied to its transform $T$ shows that $T^{1/s}$ represents the moments of $S$ by the same derivative argument. For $0<c<1$, monotone convergence of the exponential series gives any such law the same exponential moment as $S$, namely $(1-c)^{-1/2}$. Its moment generating function therefore agrees with that of $S$ near zero. Uniqueness gives $T^{1/s}=L$, so $T=L^s$. Yet
+\[
+ L(t)\le t^{-1/2}\mathbb E E^{-1/2}=\sqrt{\pi/t},\qquad
+ tT(t)\ge t/(1+t\,\mathbb E Y)=t/(1+ts/2)
+\]
+by Jensen's inequality for the second bound. The first gives $tT(t)\le\pi^{s/2}t^{1-s/2}\to0$, contradicting the second.
+
+\paragraph{Interval property.}
+For ``Is $I_p(w)$ always an interval?'' \cite[Question 7.4, p.~9]{c}, the answer also follows from Sfaxi's product result \cite[abstract]{s}. For $w(1)=1$, if $r,s\in I_p(w)$ then $w^{r/2}$ and $w^{s/2}$ have positive Cauchy squares, so their product $w^{(r+s)/2}$ is positive. The set contains zero and is closed because each evaluation $w^t(p^2)$ is polynomial in $t$. Dyadic subdivision proves the assertion. Hansen's Theorem 3.3 \cite[p.~9]{h} gives an earlier proof. Its criterion represents the shifted logarithmic coefficients by $d_n-(-1)^ne_n$ for $n\ge0$, where $(d_n)$ and $(e_n)$ are moment sequences. The two representing measures on $[0,\infty)$ can be chosen to be bounded by Lebesgue measure. Scaling them by a factor in $[0,1]$ preserves the bounds and scales the exponent by the same factor.
+
+\paragraph{The exponential endpoint.}
+For a symmetric moment sequence, squaring a representing variable gives a Stieltjes representation of its even moments. Conversely, taking the square root with an independent fair sign recovers the original sequence. Let $P(z)=\sum_{n\ge0}v^b(X^{2n})z^n$ for $b\ge0$. Hansen \cite[Theorem 4.1]{h} characterizes Stieltjes moment series with constant term one by requiring the coefficients of $z^{-1}\log P(z)$ to be moments of a measure on $[0,\infty)$ bounded by Lebesgue measure. Here the coefficient of $z^n$ is
+\[
+ b\,\mathbb E S^{n+1}=\int_0^\infty x^n\,b\sqrt{x}\,e^{-x}/\sqrt\pi\,dx .
+\]
+This measure is determinate by exponential integrability. Its density has maximum $b/\sqrt{2\pi e}$ at $x=1/2$, giving the stated cutoff.
+
+Chammam \cite[Question 7.5, p.~9]{c} already notes that the Hermite functional does not attain the bound of \cite[Theorem 3.1]{c}. The exact comparison is $2<5$.
+
+\paragraph{Formal statement.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean}{\nolinkurl{ChammamHermiteIndex.lean}}, \texttt{chammam\_q7\_2} proves the Hermite moments $(2n)!/(4^n n!)$ in even degrees and zero in odd degrees, $I_p(\mathcal H)=[0,2]$, index $2$, and the strict range $(0,2]$ among positive exponents. Its argument uses beta mixtures and polynomial certificates. The mixed criterion, density and normalization formulas, negative exponents, exponential range and alternative deductions here are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{c} W. Chammam, \emph{On the index of positivity of linear functionals: a complement to the Hermite case and new examples}, \href{https://arxiv.org/pdf/2611.33244v1}{arXiv:2611.33244v1} (2026).
+\bibitem{h} B. G. Hansen, \emph{On moment sequences and infinitely divisible sequences}, \href{https://pure.tue.nl/ws/portalfiles/portal/2156336/338923.pdf}{COSOR 86-11}, Eindhoven (1986).
+\bibitem{ms} F. Marcell\'an and R. Sfaxi, \emph{The Cauchy Exponential of Linear Functionals on the Linear Space of Polynomials}, Mathematics 11 (2023), \href{https://doi.org/10.3390/math11081895}{1895}.
+\bibitem{s} R. Sfaxi, \emph{Positivity and Positivity-Definiteness for Cauchy Powers of Linear Functionals on the Linear Space of Polynomials}, Mediterr. J. Math. 21 (2024), \href{https://doi.org/10.1007/s00009-024-02636-x}{96}.
+\bibitem{sm} R. Sfaxi and F. Marcell\'an, \emph{Index of Positivity of Linear Functionals: The Hermite Case.} Bull. Malays. Math. Sci. Soc. 48 (2025), \href{https://doi.org/10.1007/s40840-025-01923-4}{138}.
+\bibitem{st} F. W. Steutel, \emph{Preservation of infinite divisibility under mixing and related topics}, \href{https://ir.cwi.nl/pub/13052/13052D.pdf}{Mathematisch Centrum}, Amsterdam (1970).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

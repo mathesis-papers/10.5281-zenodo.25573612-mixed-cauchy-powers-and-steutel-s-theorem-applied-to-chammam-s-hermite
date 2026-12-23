@@ -1,0 +1,23 @@
+{
+  "id": "chammam-2026-hermite-positivity-index",
+  "revision": 3,
+  "problem_ids": [
+    "chammam-2026-hermite-positivity-index"
+  ],
+  "topic": "The exact positivity index of ordinary Cauchy powers of the Hermite functional",
+  "title": "Mixed Cauchy powers and Steutel's theorem applied to Chammam's Hermite positivity question",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "Steutel's Corollaries 2.12.1 and 2.12.2 (1970) and moment determinacy answer Chammam's Question 7.2 (arXiv:2611.33244v1, p. 9) by giving the exact Hermite positivity interval [0,2] and strict range (0,2]. We give a second proof by constructing a signed measure for the product of a Hermite Cauchy power and a normalized Cauchy exponential. At power zero the measure includes the atom e^(−b)δ₀ for exponential parameter b. We determine the full positivity region for nonnegative parameters. The largest admissible b is √(2πe) at power zero, as also follows from Hansen's Theorem 4.1 (1986), and 4/π at power two. We also evaluate the normalization constants for all integer powers from three onwards.",
+  "summary": "Steutel's results imply the Hermite cutoff 2. A signed measure gives the exact mixed positivity region and the sharp exponential parameter 4/π at the Hermite square. The same measure determines Chammam’s constants cₙ for every n ≥ 3.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/36d08f2647d42bd3aa000dcbd533765ae16f0fcf/D5/S3/Analytic/ChammamHermiteIndex.lean"
+}
